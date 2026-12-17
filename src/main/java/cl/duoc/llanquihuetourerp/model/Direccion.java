@@ -1,5 +1,7 @@
 package cl.duoc.llanquihuetourerp.model;
 
+import cl.duoc.llanquihuetourerp.util.Valida;
+
 /**
  * Representa una dirección postal.
  */
@@ -10,13 +12,13 @@ public class Direccion {
     private Comunas comuna;
 
     public Direccion(String nombreCalle, int numeroCalle, String complemento, Comunas comuna) {
-        validaNombreCalle(nombreCalle);
+        Valida.noVacioNulo(nombreCalle, "Nombre de Calle");
         validaNumeroCalle(numeroCalle);
         validaComplemento(complemento);
-        validaComuna(comuna);
-        this.nombreCalle = limpiar(nombreCalle);
+        Valida.noVacioNulo(comuna, "Comuna");
+        this.nombreCalle = Valida.limpiar(nombreCalle);
         this.numeroCalle = numeroCalle;
-        this.complemento = limpiar(complemento);
+        this.complemento = Valida.limpiar(complemento);
         this.comuna = comuna;
     }
 
@@ -37,8 +39,8 @@ public class Direccion {
     }
 
     public void setNombreCalle(String nombreCalle) {
-        validaNombreCalle(nombreCalle);
-        this.nombreCalle = limpiar(nombreCalle);
+        Valida.noVacioNulo(nombreCalle, "Nombre de Calle");
+        this.nombreCalle = Valida.limpiar(nombreCalle);
     }
 
     public void setNumeroCalle(int numeroCalle) {
@@ -48,25 +50,12 @@ public class Direccion {
 
     public void setComplemento(String complemento) {
         validaComplemento(complemento);
-        this.complemento = limpiar(complemento);
+        this.complemento = Valida.limpiar(complemento);
     }
 
     public void setComuna(Comunas comuna) {
-        validaComuna(comuna);
+        Valida.noVacioNulo(comuna, "Comuna");
         this.comuna = comuna;
-    }
-
-    private String limpiar(String texto) {
-        if (texto != null) {
-            return texto.trim();
-        }
-        return null;
-    }
-
-    private void validaNombreCalle(String nombreCalle) throws IllegalArgumentException {
-        if (nombreCalle == null ||  nombreCalle.isBlank()) {
-            throw new IllegalArgumentException("El Nombre de Calle no puede estar vacío.");
-        }
     }
 
     private void validaNumeroCalle(int numeroCalle) throws IllegalArgumentException {
@@ -78,12 +67,6 @@ public class Direccion {
     private void validaComplemento(String complemento) {
         if (complemento == null) {
             throw new IllegalArgumentException("El Complemento no puede ser nulo.");
-        }
-    }
-
-    private void validaComuna(Comunas comuna) {
-        if (comuna == null) {
-            throw new IllegalArgumentException("La Comuna no puede ser nula.");
         }
     }
 
