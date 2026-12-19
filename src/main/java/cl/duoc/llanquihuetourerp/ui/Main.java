@@ -40,5 +40,13 @@ public class Main {
                 new Direccion("Las Azucenas", 455, "", Comunas.ALGARROBO),
                 new Tarjeta(5467_7658_3464_9887L, TipoTarjeta.PREPAGO));
         System.out.println(cliente);
+
+        OrdenDeCompra ordenDeCompra = new OrdenDeCompra(
+                new Rut(12345678, '5'),
+                699_000,
+                45);
+        System.out.println(ordenDeCompra);
+
+
     }
 }
