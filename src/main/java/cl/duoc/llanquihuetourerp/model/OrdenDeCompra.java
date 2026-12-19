@@ -64,8 +64,8 @@ public class OrdenDeCompra {
 
     @Override
     public String toString() {
-        return "Folio " + getFolio() +
+        return "Orden de Compra folio " + getFolio() +
                 ", asociada al RUT externo " + getRutExterno() +
-                " por un valor total de " + getValorTotalFormateado();
+                ", por un valor total de " + getValorTotalFormateado();
     }
 }
