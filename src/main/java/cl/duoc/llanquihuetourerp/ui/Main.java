@@ -47,6 +47,12 @@ public class Main {
                 45);
         System.out.println(ordenDeCompra);
 
-
+        Proveedor proveedor = new Proveedor(
+                "Señor",
+                "Proveedor",
+                new Rut(16019943, '1'),
+                new Direccion("Los Chinches", 231, "", Comunas.ANCUD),
+                4);
+        System.out.println(proveedor);
     }
 }
