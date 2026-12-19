@@ -1,0 +1,66 @@
+package cl.duoc.llanquihuetourerp.model;
+
+import cl.duoc.llanquihuetourerp.util.Valida;
+
+/**
+ * Representa un producto de la empresa.
+ */
+public class Producto {
+    private String codigoProducto;
+    private String nombreProducto;
+    private int precioProducto;
+
+    public Producto(String codigoProducto, String nombreProducto, int precioProducto) {
+        Valida.noVacioNulo(codigoProducto, "Código del Producto");
+        Valida.noVacioNulo(nombreProducto, "Nombre del Producto");
+        validaPrecioProducto(precioProducto);
+        this.codigoProducto = Valida.limpiar(codigoProducto);
+        this.nombreProducto = Valida.limpiar(nombreProducto);
+        this.precioProducto = precioProducto;
+    }
+
+    public String getCodigoProducto() {
+        return codigoProducto;
+    }
+
+    public String getNombreProducto() {
+        return nombreProducto;
+    }
+
+    public int getPrecioProducto() {
+        return precioProducto;
+    }
+
+    public String getPrecioProductoFormateado() {
+        return String.format("$%,d", getPrecioProducto());
+    }
+
+    public void setCodigoProducto(String codigoProducto) {
+        Valida.noVacioNulo(codigoProducto, "Código del Producto");
+        this.codigoProducto = Valida.limpiar(codigoProducto);
+    }
+
+    public void setNombreProducto(String nombreProducto) {
+        Valida.noVacioNulo(nombreProducto, "Nombre del Producto");
+        this.nombreProducto = Valida.limpiar(nombreProducto);
+    }
+
+    public void setPrecioProducto(int precioProducto) {
+        validaPrecioProducto(precioProducto);
+        this.precioProducto = precioProducto;
+    }
+
+    private void validaPrecioProducto(int precioProducto) throws IllegalArgumentException {
+        if (precioProducto < 0) {
+            throw new IllegalArgumentException("El precio del producto no puede ser negativo.");
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "El producto " + getNombreProducto() +
+                ", código " + getCodigoProducto() +
+                ", tiene un precio de " + getPrecioProductoFormateado() +
+                ".";
+    }
+}

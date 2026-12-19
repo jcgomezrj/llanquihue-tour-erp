@@ -54,5 +54,11 @@ public class Main {
                 new Direccion("Los Chinches", 231, "", Comunas.ANCUD),
                 4);
         System.out.println(proveedor);
+
+        Producto producto = new Producto(
+                "FB-243",
+                "Tour Lacustre Ranco",
+                199990);
+        System.out.println(producto);
     }
 }
