@@ -74,7 +74,6 @@ public class Direccion {
     public String toString() {
         return "Dirección: " + getNombreCalle() + " " + getNumeroCalle() +
                 (!getComplemento().isBlank() ? " " + getComplemento() : "") +
-                ", " + getComuna() +
-                ".";
+                ", " + getComuna();
     }
 }

@@ -1,8 +1,6 @@
 package cl.duoc.llanquihuetourerp.ui;
 
-import cl.duoc.llanquihuetourerp.model.Comunas;
-import cl.duoc.llanquihuetourerp.model.Direccion;
-import cl.duoc.llanquihuetourerp.model.Rut;
+import cl.duoc.llanquihuetourerp.model.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -21,6 +19,15 @@ public class Main {
                 '1'
         );
         System.out.println(rut);
+
+        Empleado empleado = new Empleado(
+                "Perico",
+                "De Los Palotes",
+                new Rut(12345678, '5'),
+                new Direccion("Las Azucenas", 455, "", Comunas.ALGARROBO),
+                680_000);
+        System.out.println(empleado);
+
 
     }
 }
