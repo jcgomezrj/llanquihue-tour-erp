@@ -33,5 +33,12 @@ public class Main {
                 TipoTarjeta.CREDITO);
         System.out.println(tarjeta);
 
+        Cliente cliente = new Cliente(
+                "Elba",
+                "Lazo",
+                new Rut(12345678, '5'),
+                new Direccion("Las Azucenas", 455, "", Comunas.ALGARROBO),
+                new Tarjeta(5467_7658_3464_9887L, TipoTarjeta.PREPAGO));
+        System.out.println(cliente);
     }
 }
