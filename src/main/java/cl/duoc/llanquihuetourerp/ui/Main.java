@@ -28,6 +28,10 @@ public class Main {
                 680_000);
         System.out.println(empleado);
 
+        Tarjeta tarjeta = new Tarjeta(
+                1234_5678_9012_3456L,
+                TipoTarjeta.CREDITO);
+        System.out.println(tarjeta);
 
     }
 }

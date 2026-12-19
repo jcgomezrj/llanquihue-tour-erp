@@ -72,7 +72,7 @@ public class Direccion {
 
     @Override
     public String toString() {
-        return "Dirección: " + getNombreCalle() + " " + getNumeroCalle() +
+        return getNombreCalle() + " " + getNumeroCalle() +
                 (!getComplemento().isBlank() ? " " + getComplemento() : "") +
                 ", " + getComuna();
     }
