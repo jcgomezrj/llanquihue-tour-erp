@@ -1,5 +1,6 @@
 package cl.duoc.llanquihuetourerp.model;
 
+import cl.duoc.llanquihuetourerp.data.GestorEntidades;
 import cl.duoc.llanquihuetourerp.util.Valida;
 
 /**
@@ -70,6 +71,35 @@ public class Producto implements Registrable {
                 ";" + getNombreProducto() +
                 ";" + getPrecioProducto() +
                 "\n";
+    }
+
+    public static void leerRegistro(String[] campos, int numeroLinea) {
+
+        // Saltar línea si no coincide la cantidad de campos.
+        if (campos.length != 4) {
+            System.err.println("Línea " + numeroLinea + " tiene un número de campos que no corresponde al requerido.");
+            return;
+        }
+
+        // Parsear números.
+        int precioProducto = 0;
+        try {
+            precioProducto = Integer.parseInt(campos[3]);
+        } catch (NumberFormatException e) {
+            System.err.println("Línea " + numeroLinea + " contiene un valor numérico que no pudo ser convertido.");
+            return;
+        }
+
+        Producto producto = new Producto(
+                campos[1],
+                campos[2],
+                precioProducto
+        );
+
+        GestorEntidades.agregarEntidad(producto);
+
+
+
     }
 
     @Override

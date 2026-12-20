@@ -2,8 +2,15 @@ package cl.duoc.llanquihuetourerp.ui;
 
 import cl.duoc.llanquihuetourerp.model.*;
 
+import java.nio.file.Path;
+
 public class Main {
     public static void main(String[] args) {
+
+        // Configuración.
+        final Path RUTA_ARCHIVO = Path.of("src/resources/datos.txt");
+
+
 
         // Pruebas
         Direccion direccion = new Direccion(
@@ -61,17 +68,11 @@ public class Main {
                 199990);
         System.out.println(producto);
         System.out.println("Mostrar datos y registrar:");
-        System.out.println(producto.mostrarDatos());
         System.out.println(producto.registrar());
-        System.out.println(cliente.mostrarDatos());
         System.out.println(cliente.registrar());
-        System.out.println(proveedor.mostrarDatos());
         System.out.println(proveedor.registrar());
-        System.out.println(empleado.mostrarDatos());
         System.out.println(empleado.registrar());
-        System.out.println(ordenDeCompra.mostrarDatos());
         System.out.println(ordenDeCompra.registrar());
-        System.out.println(tarjeta.mostrarDatos());
         System.out.println(tarjeta.registrar());
     }
 }
