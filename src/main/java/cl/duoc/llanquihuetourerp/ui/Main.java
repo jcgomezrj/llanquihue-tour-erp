@@ -69,5 +69,9 @@ public class Main {
         System.out.println(proveedor.registrar());
         System.out.println(empleado.mostrarDatos());
         System.out.println(empleado.registrar());
+        System.out.println(ordenDeCompra.mostrarDatos());
+        System.out.println(ordenDeCompra.registrar());
+        System.out.println(tarjeta.mostrarDatos());
+        System.out.println(tarjeta.registrar());
     }
 }

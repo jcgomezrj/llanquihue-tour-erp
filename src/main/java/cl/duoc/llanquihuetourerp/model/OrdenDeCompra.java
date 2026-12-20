@@ -5,7 +5,7 @@ import cl.duoc.llanquihuetourerp.util.Valida;
 /**
  * Representa una Orden de Compra.
  */
-public class OrdenDeCompra {
+public class OrdenDeCompra implements Registrable {
     Rut rutExterno;
     int valorTotal;
     int folio;
@@ -67,5 +67,21 @@ public class OrdenDeCompra {
         return "Orden de Compra folio " + getFolio() +
                 ", asociada al RUT externo " + getRutExterno() +
                 ", por un valor total de " + getValorTotalFormateado();
+    }
+
+    @Override
+    public String registrar() {
+        return "OrdenDeCompra;" + getRutExterno().getCuerpo() +
+                ";" + getRutExterno().getVerificador() +
+                ";" + getValorTotalFormateado() +
+                ";" + getFolio();
+    }
+
+    @Override
+    public String mostrarDatos() {
+        return "Orden de Compra folio: " + getFolio() +
+                ". RUT externo: " + getRutExterno() +
+                ". Valor total: " + getValorTotal() +
+                ".";
     }
 }

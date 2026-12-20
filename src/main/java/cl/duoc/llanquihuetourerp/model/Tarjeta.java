@@ -5,7 +5,7 @@ import cl.duoc.llanquihuetourerp.util.Valida;
 /**
  * Representa una tarjeta bancaria.
  */
-public class Tarjeta {
+public class Tarjeta implements Registrable {
     private long numeroTarjeta;
     private TipoTarjeta tipoTarjeta;
 
@@ -58,5 +58,17 @@ public class Tarjeta {
     @Override
     public String toString() {
         return getTipoTarjeta() + " número " + getNumeroTarjetaFormateado();
+    }
+
+    @Override
+    public String registrar() {
+        return "Tarjeta;" + getNumeroTarjeta() +
+                ";" + getTipoTarjeta();
+    }
+
+    @Override
+    public String mostrarDatos() {
+        return "Tarjeta: " + getTipoTarjeta() +
+                ". Número: " + getNumeroTarjetaFormateado();
     }
 }
