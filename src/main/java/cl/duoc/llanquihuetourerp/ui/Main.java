@@ -25,13 +25,26 @@ public class Main {
             System.err.println("Ocurrió un problema al crear un objeto: " + e.getMessage());
         }
 
+        int contadorElementos = GestorEntidades.contadorEntidades();
+        System.out.println("Se cargaron " + contadorElementos + " elementos.");
+        System.out.println();
+
         // Mostrar entidades.
+        System.out.println("Mostrando todas las entidades: ");
         System.out.println(GestorEntidades.leerEntidades());
+        System.out.println();
 
-        //
+        // Filtrar entidades.
+        System.out.println("Filtrando por 'crédito':");
+        System.out.println(GestorEntidades.filtrarEntidades("crédito"));
+        System.out.println();
 
+        System.out.println("Filtrando por 'lacustre':");
+        System.out.println(GestorEntidades.filtrarEntidades("lacustre"));
+        System.out.println();
 
-
-
+        System.out.println("Filtrando por '  azUCeNaS':");
+        System.out.println(GestorEntidades.filtrarEntidades(" azUCeNaS"));
+        System.out.println();
     }
 }

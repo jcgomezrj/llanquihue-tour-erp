@@ -26,9 +26,20 @@ public class GestorEntidades {
         return sb.toString();
     }
 
+    public static int contadorEntidades() {
+        return listaRegistrables.size();
+    }
 
-
-    // filtrado de entidades
+    public static String filtrarEntidades(String palabrasClave) {
+        palabrasClave = palabrasClave.trim().toLowerCase();
+        StringBuilder sb = new StringBuilder();
+        for (Registrable registrable : listaRegistrables) {
+            if (registrable.mostrarDatos().toLowerCase().contains(palabrasClave)) {
+                sb.append(registrable.mostrarDatos() + "\n");
+            }
+        }
+        return sb.toString();
+    }
 
 
 }
