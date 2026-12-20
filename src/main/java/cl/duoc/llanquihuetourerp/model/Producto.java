@@ -5,7 +5,7 @@ import cl.duoc.llanquihuetourerp.util.Valida;
 /**
  * Representa un producto de la empresa.
  */
-public class Producto {
+public class Producto implements Registrable {
     private String codigoProducto;
     private String nombreProducto;
     private int precioProducto;
@@ -61,6 +61,22 @@ public class Producto {
         return "El producto " + getNombreProducto() +
                 ", código " + getCodigoProducto() +
                 ", tiene un precio de " + getPrecioProductoFormateado() +
+                ".";
+    }
+
+    @Override
+    public String registrar() {
+        return "Producto" + ";" + getCodigoProducto() +
+                ";" + getNombreProducto() +
+                ";" + getPrecioProducto() +
+                "\n";
+    }
+
+    @Override
+    public String mostrarDatos() {
+        return "Producto: " + getNombreProducto() +
+                ". Código: " + getCodigoProducto() +
+                ". Precio: " + getPrecioProductoFormateado() +
                 ".";
     }
 }

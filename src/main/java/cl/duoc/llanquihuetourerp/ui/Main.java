@@ -7,35 +7,35 @@ public class Main {
 
         // Pruebas
         Direccion direccion = new Direccion(
-                "Santa Julia",
-                488,
-                "A",
+                "Las Petunias",
+                763,
+                "F",
                 Comunas.NUNOA
         );
         System.out.println(direccion);
 
         Rut rut = new Rut(
-                16019943,
-                '1'
+                12345678,
+                '5'
         );
         System.out.println(rut);
 
         Empleado empleado = new Empleado(
-                "Perico",
-                "De Los Palotes",
+                "Alfredo",
+                "González",
                 new Rut(12345678, '5'),
                 new Direccion("Las Azucenas", 455, "", Comunas.ALGARROBO),
                 680_000);
         System.out.println(empleado);
 
         Tarjeta tarjeta = new Tarjeta(
-                1234_5678_9012_3456L,
+                4096_7384_9918_3878L,
                 TipoTarjeta.CREDITO);
         System.out.println(tarjeta);
 
         Cliente cliente = new Cliente(
-                "Elba",
-                "Lazo",
+                "Graciela",
+                "Benítez",
                 new Rut(12345678, '5'),
                 new Direccion("Las Azucenas", 455, "", Comunas.ALGARROBO),
                 new Tarjeta(5467_7658_3464_9887L, TipoTarjeta.PREPAGO));
@@ -48,9 +48,9 @@ public class Main {
         System.out.println(ordenDeCompra);
 
         Proveedor proveedor = new Proveedor(
-                "Señor",
-                "Proveedor",
-                new Rut(16019943, '1'),
+                "Jaime",
+                "Palacios",
+                new Rut(12345678, '5'),
                 new Direccion("Los Chinches", 231, "", Comunas.ANCUD),
                 4);
         System.out.println(proveedor);
@@ -60,5 +60,14 @@ public class Main {
                 "Tour Lacustre Ranco",
                 199990);
         System.out.println(producto);
+        System.out.println("Mostrar datos y registrar:");
+        System.out.println(producto.mostrarDatos());
+        System.out.println(producto.registrar());
+        System.out.println(cliente.mostrarDatos());
+        System.out.println(cliente.registrar());
+        System.out.println(proveedor.mostrarDatos());
+        System.out.println(proveedor.registrar());
+        System.out.println(empleado.mostrarDatos());
+        System.out.println(empleado.registrar());
     }
 }

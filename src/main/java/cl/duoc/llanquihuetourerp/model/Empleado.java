@@ -3,7 +3,7 @@ package cl.duoc.llanquihuetourerp.model;
 /**
  * Representa un empleado, trabajador dependiente de la empresa.
  */
-public class Empleado extends Persona {
+public class Empleado extends Persona implements Registrable {
 
     private static final int SUELDO_MINIMO = 553_553;
 
@@ -41,5 +41,24 @@ public class Empleado extends Persona {
                 " tiene el RUT " + getRut() +
                 ", la dirección " + getDireccion() +
                 " y un sueldo bruto de " + getSueldoBrutoFormateado();
+    }
+
+    @Override
+    public String registrar() {
+        return "Empleado;" + getNombres() + ";" + getApellidos() +
+                ";" + getRut().getCuerpo() + ";" + getRut().getVerificador() +
+                ";" + getDireccion().getNombreCalle() + ";" + getDireccion().getNumeroCalle() +
+                ";" + getDireccion().getComplemento() + ";" + getDireccion().getComuna() +
+                ";" + getSueldoBruto() +
+                "\n";
+    }
+
+    @Override
+    public String mostrarDatos() {
+        return "Empleado: " + getNombres() + " " + getApellidos() +
+                ". RUT " + getRut() +
+                ". Dirección: " + getDireccion() +
+                ". Sueldo bruto: " + getSueldoBruto() +
+                ".";
     }
 }

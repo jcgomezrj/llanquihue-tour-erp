@@ -1,9 +1,11 @@
 package cl.duoc.llanquihuetourerp.model;
 
+import java.io.Serializable;
+
 /**
  * Representa un proveedor persona natural.
  */
-public class Proveedor extends Persona {
+public class Proveedor extends Persona implements Registrable {
     private int atrasosEntrega;
 
     public Proveedor(String nombres, String apellidos, Rut rut, Direccion direccion, int atrasosEntrega) {
@@ -34,5 +36,24 @@ public class Proveedor extends Persona {
                 " tiene el RUT " + getRut() +
                 ", la dirección " + getDireccion() +
                 " y " + getAtrasosEntrega() + " entregas atrasadas acumuladas.";
+    }
+
+    @Override
+    public String registrar() {
+        return "Proveedor;" + getNombres() + ";" + getApellidos() +
+                ";" + getRut().getCuerpo() + ";" + getRut().getVerificador() +
+                ";" + getDireccion().getNombreCalle() + ";" + getDireccion().getNumeroCalle() +
+                ";" + getDireccion().getComplemento() + ";" + getDireccion().getComuna() +
+                ";" + getAtrasosEntrega() +
+                "\n";
+    }
+
+    @Override
+    public String mostrarDatos() {
+        return "Proveedor: " + getNombres() + " " + getApellidos() +
+                ". RUT " + getRut() +
+                ". Dirección: " + getDireccion() +
+                ". Atrasos de entrega: " + getAtrasosEntrega() +
+                ".";
     }
 }
