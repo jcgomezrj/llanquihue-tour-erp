@@ -1,5 +1,6 @@
 package cl.duoc.llanquihuetourerp.model;
 
+import cl.duoc.llanquihuetourerp.data.GestorEntidades;
 import cl.duoc.llanquihuetourerp.util.Valida;
 
 /**
@@ -73,15 +74,51 @@ public class OrdenDeCompra implements Registrable {
     public String registrar() {
         return "OrdenDeCompra;" + getRutExterno().getCuerpo() +
                 ";" + getRutExterno().getVerificador() +
-                ";" + getValorTotalFormateado() +
-                ";" + getFolio();
+                ";" + getValorTotal() +
+                ";" + getFolio() +
+                "\n";
     }
 
     @Override
     public String mostrarDatos() {
         return "Orden de Compra folio: " + getFolio() +
                 ". RUT externo: " + getRutExterno() +
-                ". Valor total: " + getValorTotal() +
+                ". Valor total: " + getValorTotalFormateado() +
                 ".";
+    }
+
+    /**
+     * Recibe campos separados por punto y coma y los agrega usando GestorEntidades.
+     * @param campos Array de Strings donde el index [0] indica la clase.
+     * @param numeroLinea Línea del archivo para mostrar información de debug.
+     */
+    public static void leerRegistro(String[] campos, int numeroLinea) {
+
+        // Saltar línea si no coincide la cantidad de campos.
+        if (campos.length != 5) {
+            System.err.println("Línea " + numeroLinea + " tiene un número de campos que no corresponde al requerido.");
+            return;
+        }
+
+        // Parsear números.
+        int campo1 = 0;
+        int campo3 = 0;
+        int campo4 = 0;
+        try {
+            campo1 = Integer.parseInt(campos[1]);
+            campo3 = Integer.parseInt(campos[3]);
+            campo4 = Integer.parseInt(campos[4]);
+        } catch (NumberFormatException e) {
+            System.err.println("Línea " + numeroLinea + " contiene un valor numérico que no pudo ser convertido.");
+            return;
+        }
+
+        OrdenDeCompra ordenDeCompra = new OrdenDeCompra(
+                new Rut(campo1, campos[2].charAt(0)),
+                campo3,
+                campo4
+                );
+
+        GestorEntidades.agregarEntidad(ordenDeCompra);
     }
 }

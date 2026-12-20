@@ -18,9 +18,15 @@ public class GestorEntidades {
         listaRegistrables.add(entidad);
     }
 
-    public static List leerEntidades() {
-        return listaRegistrables;
+    public static String leerEntidades() {
+        StringBuilder sb = new StringBuilder();
+        for (Registrable registrable : listaRegistrables) {
+            sb.append(registrable.mostrarDatos() + "\n");
+        }
+        return sb.toString();
     }
+
+
 
     // filtrado de entidades
 

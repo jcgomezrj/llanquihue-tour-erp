@@ -1,7 +1,14 @@
-rr
-g
-rger
+Línea inválida
 
-
-
-erg
+Producto;FB-243;Tour Lacustre Ranco;199990
+Producto;FB-102;Tour Lacustre Llanquihue;249990
+Cliente;Graciela;Benítez;12345678;5;Las Azucenas;455;;ALGARROBO;5467765834649887;PREPAGO
+Cliente;Jorge;Bermúdez;16019943;1;Providencia;2019;Dpto. 1045;PROVIDENCIA;7384982738475091;DEBITO
+Proveedor;Jaime;Palacios;12345678;5;Los Chinches;231;;ANCUD;4
+Proveedor;Nicolás;Gómez;24247836;3;Irarrázaval;1090;Dpto. 47;NUNOA;0
+Empleado;Alfredo;González;12345678;5;Las Azucenas;455;;ALGARROBO;680000
+Empleado;Tomás;Gómez;25324265;5;Juan Moya;456;Casa F;NUNOA;1500000
+OrdenDeCompra;12345678;5;699000;45
+OrdenDeCompra;16019943;1;299000;89
+Tarjeta;4096738499183878;CREDITO
+Tarjeta;7837162749509873;PREPAGO

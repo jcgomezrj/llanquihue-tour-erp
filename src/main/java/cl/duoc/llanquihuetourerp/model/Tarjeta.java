@@ -1,5 +1,6 @@
 package cl.duoc.llanquihuetourerp.model;
 
+import cl.duoc.llanquihuetourerp.data.GestorEntidades;
 import cl.duoc.llanquihuetourerp.util.Valida;
 
 /**
@@ -70,5 +71,35 @@ public class Tarjeta implements Registrable {
     public String mostrarDatos() {
         return "Tarjeta: " + getTipoTarjeta() +
                 ". Número: " + getNumeroTarjetaFormateado();
+    }
+
+    /**
+     * Recibe campos separados por punto y coma y los agrega usando GestorEntidades.
+     * @param campos Array de Strings donde el index [0] indica la clase.
+     * @param numeroLinea Línea del archivo para mostrar información de debug.
+     */
+    public static void leerRegistro(String[] campos, int numeroLinea) {
+
+        // Saltar línea si no coincide la cantidad de campos.
+        if (campos.length != 3) {
+            System.err.println("Línea " + numeroLinea + " tiene un número de campos que no corresponde al requerido.");
+            return;
+        }
+
+        // Parsear números.
+        long campo1 = 0L;
+        try {
+            campo1 = Long.parseLong(campos[1]);
+        } catch (NumberFormatException e) {
+            System.err.println("Línea " + numeroLinea + " contiene un valor numérico que no pudo ser convertido.");
+            return;
+        }
+
+        Tarjeta tarjeta = new Tarjeta(
+                campo1,
+                TipoTarjeta.valueOf(campos[2])
+        );
+
+        GestorEntidades.agregarEntidad(tarjeta);
     }
 }

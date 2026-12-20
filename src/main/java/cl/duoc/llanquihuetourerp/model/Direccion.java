@@ -38,6 +38,10 @@ public class Direccion {
         return comuna;
     }
 
+    public String getComunaConstante() {
+        return comuna.name();
+    }
+
     public void setNombreCalle(String nombreCalle) {
         Valida.noVacioNulo(nombreCalle, "Nombre de Calle");
         this.nombreCalle = Valida.limpiar(nombreCalle);

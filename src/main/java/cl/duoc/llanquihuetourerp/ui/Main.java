@@ -1,78 +1,37 @@
 package cl.duoc.llanquihuetourerp.ui;
 
+import cl.duoc.llanquihuetourerp.data.GestorDatos;
+import cl.duoc.llanquihuetourerp.data.GestorEntidades;
 import cl.duoc.llanquihuetourerp.model.*;
 
+import java.io.IOException;
 import java.nio.file.Path;
 
 public class Main {
     public static void main(String[] args) {
 
         // Configuración.
-        final Path RUTA_ARCHIVO = Path.of("src/resources/datos.txt");
+        final Path RUTA_ARCHIVO = Path.of("src/main/resources/datos.txt");
+
+        System.out.println("Bienvenidos a Llanquihue Tour ERP.");
+        System.out.println("Cargando base de datos desde archivo...");
+
+        // Cargar datos desde archivo hacia entidades.
+        try {
+            GestorDatos.leerArchivo(RUTA_ARCHIVO);
+        } catch (IOException e) {
+            System.err.println("Ocurrió un problema al leer el archivo: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            System.err.println("Ocurrió un problema al crear un objeto: " + e.getMessage());
+        }
+
+        // Mostrar entidades.
+        System.out.println(GestorEntidades.leerEntidades());
+
+        //
 
 
 
-        // Pruebas
-        Direccion direccion = new Direccion(
-                "Las Petunias",
-                763,
-                "F",
-                Comunas.NUNOA
-        );
-        System.out.println(direccion);
 
-        Rut rut = new Rut(
-                12345678,
-                '5'
-        );
-        System.out.println(rut);
-
-        Empleado empleado = new Empleado(
-                "Alfredo",
-                "González",
-                new Rut(12345678, '5'),
-                new Direccion("Las Azucenas", 455, "", Comunas.ALGARROBO),
-                680_000);
-        System.out.println(empleado);
-
-        Tarjeta tarjeta = new Tarjeta(
-                4096_7384_9918_3878L,
-                TipoTarjeta.CREDITO);
-        System.out.println(tarjeta);
-
-        Cliente cliente = new Cliente(
-                "Graciela",
-                "Benítez",
-                new Rut(12345678, '5'),
-                new Direccion("Las Azucenas", 455, "", Comunas.ALGARROBO),
-                new Tarjeta(5467_7658_3464_9887L, TipoTarjeta.PREPAGO));
-        System.out.println(cliente);
-
-        OrdenDeCompra ordenDeCompra = new OrdenDeCompra(
-                new Rut(12345678, '5'),
-                699_000,
-                45);
-        System.out.println(ordenDeCompra);
-
-        Proveedor proveedor = new Proveedor(
-                "Jaime",
-                "Palacios",
-                new Rut(12345678, '5'),
-                new Direccion("Los Chinches", 231, "", Comunas.ANCUD),
-                4);
-        System.out.println(proveedor);
-
-        Producto producto = new Producto(
-                "FB-243",
-                "Tour Lacustre Ranco",
-                199990);
-        System.out.println(producto);
-        System.out.println("Mostrar datos y registrar:");
-        System.out.println(producto.registrar());
-        System.out.println(cliente.registrar());
-        System.out.println(proveedor.registrar());
-        System.out.println(empleado.registrar());
-        System.out.println(ordenDeCompra.registrar());
-        System.out.println(tarjeta.registrar());
     }
 }

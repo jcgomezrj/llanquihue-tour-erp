@@ -73,6 +73,19 @@ public class Producto implements Registrable {
                 "\n";
     }
 
+    @Override
+    public String mostrarDatos() {
+        return "Producto: " + getNombreProducto() +
+                ". Código: " + getCodigoProducto() +
+                ". Precio: " + getPrecioProductoFormateado() +
+                ".";
+    }
+
+    /**
+     * Recibe campos separados por punto y coma y los agrega usando GestorEntidades.
+     * @param campos Array de Strings donde el index [0] indica la clase.
+     * @param numeroLinea Línea del archivo para mostrar información de debug.
+     */
     public static void leerRegistro(String[] campos, int numeroLinea) {
 
         // Saltar línea si no coincide la cantidad de campos.
@@ -82,9 +95,9 @@ public class Producto implements Registrable {
         }
 
         // Parsear números.
-        int precioProducto = 0;
+        int campo3 = 0;
         try {
-            precioProducto = Integer.parseInt(campos[3]);
+            campo3 = Integer.parseInt(campos[3]);
         } catch (NumberFormatException e) {
             System.err.println("Línea " + numeroLinea + " contiene un valor numérico que no pudo ser convertido.");
             return;
@@ -93,20 +106,9 @@ public class Producto implements Registrable {
         Producto producto = new Producto(
                 campos[1],
                 campos[2],
-                precioProducto
+                campo3
         );
 
         GestorEntidades.agregarEntidad(producto);
-
-
-
-    }
-
-    @Override
-    public String mostrarDatos() {
-        return "Producto: " + getNombreProducto() +
-                ". Código: " + getCodigoProducto() +
-                ". Precio: " + getPrecioProductoFormateado() +
-                ".";
     }
 }

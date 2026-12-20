@@ -13,7 +13,7 @@ import java.util.List;
  * Provee métodos para interactuar con almacenamiento persistente de datos.
  */
 public class GestorDatos {
-    public void leerArchivo(Path path) throws IOException {
+    public static void leerArchivo(Path path) throws IOException {
         try (BufferedReader br = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
             String linea;
             int numeroLinea = 0;
@@ -29,13 +29,13 @@ public class GestorDatos {
                 String campos[] = linea.trim().split(";");
                 switch (campos[0]) {
                     case "Producto" -> Producto.leerRegistro(campos, numeroLinea);
-                    //case "Cliente" -> Cliente.leerRegistro(campos, numeroLinea);
-                    //case "Proveedor" -> Proveedor.leerRegistro(campos, numeroLinea);
-                    //case "Empleado" -> Empleado.leerRegistro(campos, numeroLinea);
-                    //case "OrdenDeCompra" -> OrdenDeCompra.leerRegistro(campos, numeroLinea);
-                    //case "Tarjeta" -> Tarjeta.leerRegistro(campos, numeroLinea);
+                    case "Cliente" -> Cliente.leerRegistro(campos, numeroLinea);
+                    case "Proveedor" -> Proveedor.leerRegistro(campos, numeroLinea);
+                    case "Empleado" -> Empleado.leerRegistro(campos, numeroLinea);
+                    case "OrdenDeCompra" -> OrdenDeCompra.leerRegistro(campos, numeroLinea);
+                    case "Tarjeta" -> Tarjeta.leerRegistro(campos, numeroLinea);
                     default -> {
-                        System.err.println("Línea " + numeroLinea + "no corresponde a ninguna categoría reconocida.");
+                        System.err.println("Línea " + numeroLinea + " no corresponde a ninguna categoría reconocida.");
                         continue;
                     }
                 }
